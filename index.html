@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diginac Technologies — Digital Solutions That Drive Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#04060E;--bg2:#080B18;--card:#0C1022;--card2:#0F1428;
+  --primary:#4F46E5;--ph:#6D65FF;--cyan:#06B6D4;
+  --text:#EEF2FF;--muted:#6B7280;--sub:#9CA3AF;
+  --border:rgba(255,255,255,0.07);--glow:rgba(79,70,229,0.3);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit','Space Grotesk',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
+
+/* NOISE - pointer-events none, low z-index so it never blocks anything */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;opacity:0.45;
+}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--cyan));border-radius:20px;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:500;
+  padding:20px 6%;display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.4s;
+}
+nav.scrolled{padding:13px 6%;background:rgba(4,6,14,0.94);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);box-shadow:0 4px 40px rgba(0,0,0,0.5);}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.logo-mark{width:42px;height:42px;background:linear-gradient(135deg,var(--primary),var(--cyan));border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;box-shadow:0 0 24px var(--glow);flex-shrink:0;}
+.logo-name{font-weight:800;font-size:21px;background:linear-gradient(to right,#fff 30%,var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;letter-spacing:-0.02em;}
+nav ul{display:flex;gap:4px;list-style:none;}
+nav ul a{color:var(--sub);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:8px;transition:all 0.25s;display:block;}
+nav ul a:hover{color:#fff;background:rgba(255,255,255,0.07);}
+.nav-cta{background:linear-gradient(135deg,var(--primary),var(--cyan))!important;color:#fff!important;box-shadow:0 0 20px var(--glow);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.burger span{display:block;height:2px;background:#fff;border-radius:2px;transition:0.3s;}
+.burger span:nth-child(1){width:24px;}
+.burger span:nth-child(2){width:18px;}
+.burger span:nth-child(3){width:24px;}
+.mob-menu{display:none;position:fixed;top:68px;left:0;width:100%;background:rgba(8,11,24,0.98);backdrop-filter:blur(30px);border-bottom:1px solid var(--border);padding:18px 6% 26px;z-index:499;flex-direction:column;gap:4px;}
+.mob-menu.open{display:flex;}
+.mob-menu a{color:var(--sub);text-decoration:none;font-size:15px;font-weight:500;padding:12px 16px;border-radius:10px;transition:0.2s;}
+.mob-menu a:hover{color:#fff;background:rgba(255,255,255,0.06);}
+.mob-cta{margin-top:8px;background:linear-gradient(135deg,var(--primary),var(--cyan));color:#fff!important;text-align:center;border-radius:50px!important;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 8% 90px;position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(79,70,229,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(79,70,229,0.06) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 20%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 20%,transparent 100%);}
+.orb{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;}
+.orb1{width:700px;height:700px;background:rgba(79,70,229,0.12);top:-250px;right:-200px;animation:fa 9s ease-in-out infinite;}
+.orb2{width:500px;height:500px;background:rgba(6,182,212,0.09);bottom:-200px;left:-150px;animation:fa 11s ease-in-out infinite reverse;}
+.orb3{width:350px;height:350px;background:rgba(244,63,94,0.06);top:45%;left:50%;transform:translateX(-50%);animation:fa 7s ease-in-out infinite 1.5s;}
+@keyframes fa{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-28px) scale(1.04);}}
+.hero-content{position:relative;z-index:2;max-width:980px;}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 20px;background:rgba(79,70,229,0.12);border:1px solid rgba(79,70,229,0.3);border-radius:100px;margin-bottom:32px;font-size:13px;font-weight:600;color:var(--cyan);letter-spacing:0.06em;text-transform:uppercase;animation:su 0.7s ease both;}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.7);}}
+.hero h1{font-size:76px;font-weight:900;line-height:1.08;letter-spacing:-0.035em;margin-bottom:28px;animation:su 0.8s ease 0.15s both;}
+.grad{background:linear-gradient(135deg,#818CF8 0%,#06B6D4 45%,#F59E0B 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;background-size:200%;animation:gf 5s ease infinite;}
+@keyframes gf{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.hero p{max-width:640px;margin:0 auto 44px;color:var(--sub);font-size:18px;line-height:1.85;animation:su 0.8s ease 0.3s both;}
+.btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:su 0.8s ease 0.45s both;}
+@keyframes su{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;border-radius:50px;font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;letter-spacing:0.01em;}
+.btn-p{background:linear-gradient(135deg,var(--primary),var(--cyan));color:#fff;box-shadow:0 0 30px var(--glow),0 4px 20px rgba(0,0,0,0.3);}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 0 50px var(--glow),0 10px 30px rgba(0,0,0,0.4);}
+.btn-g{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.13);color:#fff;backdrop-filter:blur(10px);}
+.btn-g:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.22);transform:translateY(-2px);}
+
+/* STATS */
+.hero-stats{display:flex;gap:52px;justify-content:center;margin-top:68px;padding-top:42px;border-top:1px solid var(--border);animation:su 0.8s ease 0.6s both;}
+.stat{text-align:center;}
+.stat-n{font-size:36px;font-weight:900;letter-spacing:-0.04em;background:linear-gradient(135deg,var(--ph),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+.stat-l{font-size:12px;color:var(--muted);margin-top:4px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+
+/* SECTIONS */
+section{padding:110px 7%;}
+.slabel{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px;}
+.sh{font-size:50px;font-weight:900;letter-spacing:-0.03em;line-height:1.15;text-align:center;margin-bottom:16px;}
+.sp{text-align:center;color:var(--sub);max-width:640px;margin:0 auto 64px;font-size:17px;line-height:1.85;}
+
+/* ABOUT */
+#about{background:var(--bg2);position:relative;overflow:hidden;}
+#about::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,0.07),transparent 70%);top:-250px;right:-300px;pointer-events:none;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative;z-index:2;}
+.about-left h2{font-size:46px;font-weight:900;letter-spacing:-0.03em;line-height:1.15;margin-bottom:22px;}
+.about-left p{color:var(--sub);line-height:1.9;font-size:16px;margin-bottom:18px;}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;font-size:13px;font-weight:600;background:rgba(79,70,229,0.1);border:1px solid rgba(79,70,229,0.22);border-radius:100px;color:var(--text);}
+.chip em{color:var(--cyan);font-style:normal;}
+.about-right{background:linear-gradient(160deg,rgba(12,16,34,0.95),rgba(8,11,24,0.95));border:1px solid var(--border);border-radius:28px;padding:40px;position:relative;overflow:hidden;}
+.about-right::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--primary),var(--cyan),transparent);}
+.abox{padding:24px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,0.025);margin-bottom:14px;transition:0.3s;}
+.abox:last-child{margin-bottom:0;}
+.abox:hover{border-color:rgba(79,70,229,0.3);background:rgba(79,70,229,0.06);}
+.abox-ico{font-size:22px;margin-bottom:10px;}
+.abox h3{font-size:16px;font-weight:700;color:var(--cyan);margin-bottom:7px;}
+.abox p{color:var(--muted);font-size:14px;line-height:1.75;}
+
+/* SERVICES */
+#services{position:relative;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;}
+.card{background:var(--card);padding:36px;border-radius:24px;border:1px solid var(--border);position:relative;overflow:hidden;transition:all 0.4s;display:flex;flex-direction:column;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--primary),var(--cyan));opacity:0;transition:0.4s;}
+.card:hover{transform:translateY(-8px);border-color:rgba(79,70,229,0.28);box-shadow:0 24px 60px rgba(0,0,0,0.5);}
+.card:hover::before{opacity:1;}
+.card-ico{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,rgba(79,70,229,0.18),rgba(6,182,212,0.18));border:1px solid rgba(79,70,229,0.28);display:grid;place-items:center;font-size:22px;margin-bottom:22px;}
+.card h3{font-size:22px;font-weight:800;letter-spacing:-0.02em;margin-bottom:12px;}
+.card p{color:var(--sub);line-height:1.8;font-size:15px;flex:1;margin-bottom:28px;}
+.card-link{display:inline-flex;align-items:center;gap:7px;padding:12px 22px;border-radius:50px;font-size:14px;font-weight:700;border:1px solid rgba(79,70,229,0.4);color:var(--ph);text-decoration:none;transition:all 0.3s;align-self:flex-start;font-family:'Outfit',sans-serif;background:transparent;cursor:pointer;}
+.card-link:hover{background:linear-gradient(135deg,var(--primary),var(--cyan));color:#fff;border-color:transparent;box-shadow:0 0 22px var(--glow);transform:translateX(3px);}
+
+/* WHY */
+#why{background:var(--bg2);position:relative;overflow:hidden;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative;z-index:2;}
+.why-card{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:48px 44px;position:relative;overflow:hidden;transition:0.4s;}
+.why-card:hover{border-color:rgba(79,70,229,0.25);transform:translateY(-5px);box-shadow:0 24px 64px rgba(0,0,0,0.35);}
+.why-num{font-size:90px;font-weight:900;color:rgba(79,70,229,0.07);position:absolute;top:16px;right:28px;line-height:1;user-select:none;}
+.why-card h3{font-size:28px;font-weight:900;letter-spacing:-0.02em;margin-bottom:16px;}
+.why-card h3 span{background:linear-gradient(to right,var(--ph),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+.why-intro{color:var(--sub);line-height:1.85;margin-bottom:28px;font-size:15px;}
+.why-list{list-style:none;display:flex;flex-direction:column;gap:16px;}
+.why-list li{display:flex;align-items:flex-start;gap:13px;color:var(--sub);font-size:15px;line-height:1.7;}
+.chk{width:22px;height:22px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--primary),var(--cyan));display:grid;place-items:center;font-size:11px;color:#fff;box-shadow:0 0 12px var(--glow);margin-top:2px;}
+.why-list strong{color:var(--text);font-weight:700;}
+
+/* CTA BANNER */
+.cta-wrap{padding:0 7%;}
+.cta-box{border-radius:32px;background:linear-gradient(135deg,#0D1025,#130F2E);border:1px solid rgba(79,70,229,0.2);padding:90px 60px;text-align:center;position:relative;overflow:hidden;}
+.cta-box::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,0.16),transparent 70%);top:-300px;left:50%;transform:translateX(-50%);}
+.cta-inner{position:relative;z-index:2;}
+.cta-box h2{font-size:56px;font-weight:900;letter-spacing:-0.035em;line-height:1.15;margin-bottom:20px;}
+.cta-box p{color:var(--sub);max-width:580px;margin:0 auto 40px;font-size:17px;line-height:1.85;}
+
+/* CAREER */
+#career{position:relative;}
+.career-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.career-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:44px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:all 0.4s;position:relative;overflow:hidden;min-height:340px;}
+.career-card:hover{transform:translateY(-8px);border-color:rgba(79,70,229,0.3);box-shadow:0 20px 54px rgba(0,0,0,0.45);}
+.career-ico{font-size:40px;margin-bottom:20px;}
+.career-body{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.career-card h3{font-size:24px;font-weight:800;letter-spacing:-0.02em;margin-bottom:12px;}
+.career-card p{color:var(--sub);line-height:1.8;font-size:15px;margin-bottom:28px;}
+
+/* CONTACT */
+#contact{background:var(--bg2);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;}
+.cinfo{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:46px;position:relative;overflow:hidden;}
+.cinfo h3{font-size:28px;font-weight:900;letter-spacing:-0.02em;margin-bottom:8px;}
+.cinfo>.cp{color:var(--sub);font-size:15px;line-height:1.7;margin-bottom:32px;}
+.ci{display:flex;gap:15px;align-items:flex-start;margin-bottom:16px;padding:18px;background:rgba(255,255,255,0.025);border:1px solid var(--border);border-radius:14px;transition:0.3s;text-decoration:none;}
+.ci:hover{border-color:rgba(6,182,212,0.2);background:rgba(6,182,212,0.04);}
+.ci-ico{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(79,70,229,0.2),rgba(6,182,212,0.2));display:grid;place-items:center;font-size:16px;flex-shrink:0;}
+.ci h4{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px;}
+.ci p{color:var(--sub);font-size:15px;}
+.cform{background:var(--card);border:1px solid var(--border);border-radius:28px;padding:46px;}
+.cform h3{font-size:28px;font-weight:900;letter-spacing:-0.02em;margin-bottom:8px;}
+.cform>.cp{color:var(--sub);font-size:15px;margin-bottom:30px;line-height:1.6;}
+.cf{display:flex;flex-direction:column;gap:15px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.fg{display:flex;flex-direction:column;gap:7px;}
+.fg label{font-size:13px;font-weight:600;color:var(--sub);letter-spacing:0.03em;}
+.fg input,.fg textarea,.fg select{padding:14px 18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:12px;color:#fff;font-family:'Outfit',sans-serif;font-size:15px;outline:none;transition:0.3s;width:100%;}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--muted);opacity:0.7;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:rgba(79,70,229,0.5);background:rgba(79,70,229,0.06);box-shadow:0 0 0 3px rgba(79,70,229,0.1);}
+.fg select{appearance:none;cursor:pointer;}
+.fg select option{background:#0C1022;color:#fff;}
+.fg textarea{resize:vertical;min-height:120px;}
+.form-success{display:none;text-align:center;padding:40px 20px;}
+.form-success .sico{font-size:52px;margin-bottom:16px;}
+.form-success h4{font-size:24px;font-weight:800;margin-bottom:10px;}
+.form-success p{color:var(--sub);}
+
+/* POPUP */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(12px);z-index:800;display:none;}
+.overlay.show{display:block;}
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.85);width:380px;max-width:calc(100vw - 40px);background:var(--card2);border:1px solid rgba(79,70,229,0.25);border-radius:28px;padding:52px 40px;text-align:center;z-index:801;display:none;opacity:0;transition:opacity 0.3s,transform 0.3s cubic-bezier(0.34,1.56,0.64,1);}
+.popup.show{display:block;opacity:1;transform:translate(-50%,-50%) scale(1);}
+.popup .pico{font-size:58px;margin-bottom:16px;}
+.popup h2{font-size:28px;font-weight:900;margin-bottom:12px;letter-spacing:-0.02em;}
+.popup p{color:var(--sub);line-height:1.7;margin-bottom:28px;}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:64px 7% 40px;}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:50px;margin-bottom:50px;}
+.footer-brand p{color:var(--muted);font-size:14px;line-height:1.8;max-width:270px;margin-top:14px;}
+.footer-col h4{font-size:14px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:20px;color:var(--text);}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col a{color:var(--muted);text-decoration:none;font-size:14px;transition:0.25s;display:inline-block;}
+.footer-col a:hover{color:var(--cyan);transform:translateX(3px);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--border);}
+.footer-bottom p{color:var(--muted);font-size:13px;}
+.footer-bottom span{color:var(--cyan);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero h1{font-size:56px;}
+  .about-grid,.why-grid,.contact-grid{grid-template-columns:1fr;}
+  .career-grid{grid-template-columns:1fr 1fr;}
+  nav ul{display:none;}
+  .burger{display:flex;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:700px){
+  .hero h1{font-size:40px;}
+  .sh{font-size:36px;}
+  .cta-box h2{font-size:36px;}
+  .hero-stats{gap:24px;flex-wrap:wrap;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center;}
+  .cta-box{padding:60px 28px;}
+  .career-grid{grid-template-columns:1fr;}
+  section{padding:80px 5%;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#home" class="logo">
+    <div class="logo-mark">D</div>
+    <div class="logo-name">Diginac Technologies</div>
+  </a>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Solutions</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#contact" class="nav-cta">Connect</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-menu" id="mob-menu">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Solutions</a>
+  <a href="#why">Why Us</a>
+  <a href="#career">Career</a>
+  <a href="#contact" class="mob-cta">Connect With Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-content">
+    <div class="badge"><span class="bdot"></span>Lucknow's Rising Tech Company</div>
+    <h1>Building <span class="grad">Digital Solutions</span><br>That Drive Real Growth</h1>
+    <p>Empowering startups and businesses with modern websites, powerful software, creative branding, and digital strategies that actually move the needle.</p>
+    <div class="btn-row">
+      <a href="#services" class="btn btn-p">Explore Services →</a>
+      <a href="#contact" class="btn btn-g">📅 Book Appointment</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Projects Delivered</div></div>
+      <div class="stat"><div class="stat-n">30+</div><div class="stat-l">Happy Clients</div></div>
+      <div class="stat"><div class="stat-n">4+</div><div class="stat-l">Years Experience</div></div>
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Client Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="slabel">Who We Are</div>
+      <h2>Transforming Ideas Into Powerful Digital Experiences</h2>
+      <p>Diginac Technologies is a modern digital solutions company under Srivastava Group, built on the pillars of innovation, technology, and measurable business growth.</p>
+      <p>We craft websites, software systems, branding identities, and complete digital ecosystems that help businesses build a strong online presence and scale with confidence.</p>
+      <div class="chips">
+        <div class="chip"><em>⚡</em> Fast Delivery</div>
+        <div class="chip"><em>💎</em> Premium Quality</div>
+        <div class="chip"><em>🎯</em> Result-Focused</div>
+        <div class="chip"><em>🤝</em> Long-Term Partner</div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="abox"><div class="abox-ico">🚀</div><h3>Our Mission</h3><p>To empower businesses with affordable, modern, and innovative digital solutions that create real, lasting impact in the digital world.</p></div>
+      <div class="abox"><div class="abox-ico">🔭</div><h3>Our Vision</h3><p>To become the most trusted technology partner for startups, entrepreneurs, and growing businesses across India and beyond.</p></div>
+      <div class="abox"><div class="abox-ico">💡</div><h3>What We Believe</h3><p>Innovation, creativity, and technology working in harmony — to create digital solutions that fuel impactful, sustainable business growth.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="text-align:center">
+    <div class="slabel">What We Offer</div>
+    <h2 class="sh">Smart Digital Solutions<br>For Modern Businesses</h2>
+    <p class="sp">Innovative, tailored services designed to help your business grow faster and establish a powerful, memorable online presence.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">🎯</div>
+      <h3>Lead Generation</h3>
+      <p>Data-driven lead generation strategies that fill your sales pipeline with qualified prospects — so your team spends time closing, not chasing.</p>
+      <a href="https://wa.me/918604966546?text=Hi%20Diginac%2C%20I'm%20interested%20in%20Lead%20Generation." class="card-link" target="_blank" rel="noopener">Request Service →</a>
+    </div>
+    <div class="card">
+      <div class="card-ico">📢</div>
+      <h3>Paid Advertisement & Marketing</h3>
+      <p>High-ROI paid ad campaigns across Google, Meta, and Instagram — expertly crafted to maximize reach, minimize spend, and drive real conversions.</p>
+      <a href="https://wa.me/918604966546?text=Hi%20Diginac%2C%20I'm%20interested%20in%20Paid%20Advertisement." class="card-link" target="_blank" rel="noopener">Request Service →</a>
+    </div>
+    <div class="card">
+      <div class="card-ico">🌐</div>
+      <h3>Website Development</h3>
+      <p>Responsive, lightning-fast, and visually stunning websites designed for startups and businesses that want to make a lasting first impression online.</p>
+      <a href="https://wa.me/918604966546?text=Hi%20Diginac%2C%20I'm%20interested%20in%20Website%20Development." class="card-link" target="_blank" rel="noopener">Request Service →</a>
+    </div>
+    <div class="card">
+      <div class="card-ico">📱</div>
+      <h3>Social Media Management</h3>
+      <p>End-to-end social media management — from content creation and scheduling to community engagement — that builds your brand and grows your audience.</p>
+      <a href="https://wa.me/918604966546?text=Hi%20Diginac%2C%20I'm%20interested%20in%20Social%20Media%20Management." class="card-link" target="_blank" rel="noopener">Request Service →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div style="text-align:center">
+    <div class="slabel">The Diginac Edge</div>
+    <h2 class="sh">Why Businesses Choose Us</h2>
+    <p class="sp">We're not just a vendor — we're a growth partner committed to your success at every step of the journey.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <h3>Why <span>Choose Us?</span></h3>
+      <p class="why-intro">In a crowded digital landscape, we stand apart by combining cutting-edge technology with a genuine understanding of business goals.</p>
+      <ul class="why-list">
+        <li><span class="chk">✓</span><span><strong>Affordable Excellence</strong> — Premium-quality digital solutions at pricing designed for startups and growing businesses.</span></li>
+        <li><span class="chk">✓</span><span><strong>Latest Technologies</strong> — Modern tech stacks ensuring your digital assets are fast, secure, and future-ready.</span></li>
+        <li><span class="chk">✓</span><span><strong>Client-First Approach</strong> — Your goals drive everything. We listen carefully and deliver aligned with your vision.</span></li>
+        <li><span class="chk">✓</span><span><strong>End-to-End Support</strong> — From concept to launch and beyond, continuous support to keep you growing.</span></li>
+      </ul>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <h3>What Makes Us <span>Different?</span></h3>
+      <p class="why-intro">We don't just create projects — we architect long-term digital growth systems. Creativity meets strategy, technology meets purpose.</p>
+      <ul class="why-list">
+        <li><span class="chk">✓</span><span><strong>Strategy-Driven Design</strong> — Every pixel is guided by a clear business strategy, ensuring your product converts.</span></li>
+        <li><span class="chk">✓</span><span><strong>Creative Innovation</strong> — Bold, original ideas ensure your brand stands out and gets remembered.</span></li>
+        <li><span class="chk">✓</span><span><strong>Scalable Solutions</strong> — Built with growth in mind, our systems scale effortlessly as you expand.</span></li>
+        <li><span class="chk">✓</span><span><strong>Transparent Partnership</strong> — Complete transparency in pricing, timelines, and deliverables. Always.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-wrap" style="padding-top:0;padding-bottom:110px;">
+  <div class="cta-box">
+    <div class="cta-inner">
+      <div class="slabel" style="margin-bottom:16px">Let's Grow Together</div>
+      <h2>Ready to Outpace<br>Your Competition?</h2>
+      <p>Let's transform your ideas into modern digital solutions that put your business miles ahead.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn-p">Book Appointment →</a>
+        <a href="https://wa.me/918604966546?text=Hi%20Diginac%21%20I'd%20like%20to%20discuss%20a%20project." class="btn btn-g" target="_blank" rel="noopener">💬 WhatsApp Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAREER -->
+<section id="career" style="padding-top:0;">
+  <div style="text-align:center">
+    <div class="slabel">Join The Team</div>
+    <h2 class="sh">Internship · Freelance · Career</h2>
+    <p class="sp">Work on exciting live projects, grow your skills, and build a career in the digital world with Diginac Technologies.</p>
+  </div>
+  <div class="career-grid">
+    <div class="career-card">
+      <div class="career-ico">🎓</div>
+      <div class="career-body">
+        <h3>Internship</h3>
+        <p>Gain hands-on, real-world experience working on live client projects alongside our expert development and design team.</p>
+      </div>
+      <button class="btn btn-p" onclick="openPopup()" type="button" style="margin-top:auto;">Apply Now →</button>
+    </div>
+    <div class="career-card">
+      <div class="career-ico">💻</div>
+      <div class="career-body">
+        <h3>Freelancer</h3>
+        <p>Collaborate with us remotely on creative, technical, and digital projects — on your own schedule, your own terms.</p>
+      </div>
+      <button class="btn btn-p" onclick="openPopup()" type="button" style="margin-top:auto;">Apply Now →</button>
+    </div>
+    <div class="career-card">
+      <div class="career-ico">🚀</div>
+      <div class="career-body">
+        <h3>Career Opportunity</h3>
+        <p>Build a fulfilling professional career working with modern technologies, innovative projects, and a passionate team.</p>
+      </div>
+      <button class="btn btn-p" onclick="openPopup()" type="button" style="margin-top:auto;">Apply Now →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="text-align:center">
+    <div class="slabel">Get In Touch</div>
+    <h2 class="sh">Let's Build Something<br>Amazing Together</h2>
+    <p class="sp">Have a project idea or business requirement? Our team is ready to listen, strategize, and deliver.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="cinfo">
+      <h3>Contact Details</h3>
+      <p class="cp">Reach out through any channel — we typically respond within a few hours.</p>
+      <a href="tel:+98604966546" class="ci">
+        <div class="ci-ico">📞</div>
+        <div><h4>Phone Number</h4><p>+91 8604966546</p></div>
+      </a>
+      <a href="mailto:diginactechnologies@gmail.com" class="ci">
+        <div class="ci-ico">✉️</div>
+        <div><h4>Email Address</h4><p>diginactechnologies@gmail.com</p></div>
+      </a>
+      <a href="https://www.diginactechnologies.com" target="_blank" rel="noopener" class="ci">
+        <div class="ci-ico">🌐</div>
+        <div><h4>Website</h4><p>www.diginactechnologies.com</p></div>
+      </a>
+      <div class="ci">
+        <div class="ci-ico">📍</div>
+        <div><h4>Location</h4><p>Lucknow, Uttar Pradesh, India</p></div>
+      </div>
+    </div>
+    <div class="cform">
+      <h3>Send an Enquiry</h3>
+      <p class="cp">Fill in your details and we'll get back to you shortly.</p>
+      <form class="cf" id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="fg"><label>Your Name *</label><input type="text" id="cf-name" placeholder="Full Name" required></div>
+          <div class="fg"><label>Your Email *</label><input type="email" id="cf-email" placeholder="email@example.com" required></div>
+        </div>
+        <div class="fg"><label>Phone Number</label><input type="tel" id="cf-phone" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="fg">
+          <label>Service Required</label>
+          <select id="cf-service">
+            <option value="" disabled selected>Choose a service...</option>
+            <option>Lead Generation</option>
+            <option>Paid Advertisement &amp; Marketing</option>
+            <option>Website Development</option>
+            <option>Social Media Management</option>
+            <option>Other / Multiple Services</option>
+          </select>
+        </div>
+        <div class="fg"><label>Your Message *</label><textarea id="cf-msg" placeholder="Tell us about your project, goals, or any questions..." required></textarea></div>
+        <button type="submit" class="btn btn-p" id="submit-btn" style="width:100%;justify-content:center;">Send Enquiry →</button>
+      </form>
+      <div class="form-success" id="form-success">
+        <div class="sico">✅</div>
+        <h4>Message Sent!</h4>
+        <p>Thanks for reaching out. We'll get back to you within a few hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POPUP OVERLAY -->
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="pico">🚀</div>
+  <h2>Coming Soon!</h2>
+  <p>Our application portal is being built right now. Stay tuned — exciting opportunities are on the way!</p>
+  <button class="btn btn-p" onclick="closePopup()" type="button" style="width:100%;justify-content:center;">Got it!</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="logo"><div class="logo-mark">D</div><div class="logo-name">Diginac</div></a>
+      <p>A modern digital solutions company under Srivastava Group, helping businesses grow with technology, creativity, and strategy.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Solutions</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#career">Career</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Lead Generation</a></li>
+        <li><a href="#services">Paid Advertisement &amp; Marketing</a></li>
+        <li><a href="#services">Website Development</a></li>
+        <li><a href="#services">Social Media Management</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <span>Diginac Technologies</span> · All Rights Reserved</p>
+    <p>Made with <span>♥</span> in Lucknow, India</p>
+  </div>
+</footer>
+
+<script>
+  /* POPUP — global functions so onclick="" always works */
+  function openPopup() {
+    document.getElementById('overlay').classList.add('show');
+    document.getElementById('popup').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePopup() {
+    document.getElementById('overlay').classList.remove('show');
+    document.getElementById('popup').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closePopup(); });
+
+  /* NAVBAR */
+  window.addEventListener('scroll', function() {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* HAMBURGER */
+  document.getElementById('burger').addEventListener('click', function() {
+    this.classList.toggle('open');
+    document.getElementById('mob-menu').classList.toggle('open');
+  });
+  document.querySelectorAll('.mob-menu a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      document.getElementById('burger').classList.remove('open');
+      document.getElementById('mob-menu').classList.remove('open');
+    });
+  });
+
+  /* SMOOTH SCROLL */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var id = this.getAttribute('href');
+      if (id === '#') return;
+      var target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* CONTACT FORM */
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var name    = document.getElementById('cf-name').value.trim();
+    var email   = document.getElementById('cf-email').value.trim();
+    var message = document.getElementById('cf-msg').value.trim();
+    var service = document.getElementById('cf-service').value;
+    var phone   = document.getElementById('cf-phone').value.trim();
+    if (!name || !email || !message) { alert('Please fill in your name, email, and message.'); return; }
+    var btn = document.getElementById('submit-btn');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    var subject = encodeURIComponent('New Enquiry from ' + name + ' — Diginac Website');
+    var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nPhone: ' + (phone||'Not provided') + '\nService: ' + (service||'Not specified') + '\n\nMessage:\n' + message);
+    window.location.href = 'mailto:contact@diginac.com?subject=' + subject + '&body=' + body;
+    setTimeout(function() {
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }, 800);
+  });
+
+  /* SCROLL REVEAL for non-career elements */
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05 });
+
+  document.querySelectorAll('.card, .abox, .why-card, .ci').forEach(function(el) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
